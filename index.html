@@ -1,0 +1,1008 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mental Health Hub</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --wine: #70283b;
+    --pink: #e98eaa;
+    --pale: #fbe8eb;
+    --ink: #4c1d2b;
+}
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--ink);
+    background-color:#f2b7cb;
+}
+
+.site {
+    min-height: 100vh;
+    padding-top: 105px;
+    display: grid;
+    grid-template-rows: 1fr auto;
+}
+
+/* ===== HEADER ===== */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 10px 3%;
+    background: var(--pale);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+
+    transition: transform 0.35s ease;
+}
+
+/* Hide header when scrolling down */
+header.hide {
+    transform: translateY(-100%);
+}
+
+.logo {
+    width: 55px;
+    flex-shrink: 0;
+    font-size: 40px;
+    color: #d66e8d;
+    text-align: center;
+}
+
+.brand {
+    flex: 1;
+    min-width: 180px;
+}
+
+.brand h1 {
+    font-size: clamp(22px, 3vw, 40px);
+    line-height: 1;
+    margin: 0 0 8px;
+}
+
+.brand p {
+    font-size: clamp(10px, 1.2vw, 16px);
+    font-style: italic;
+    margin: 0;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #fff7f5;
+    text-decoration: none;
+    background: #7c3044;
+    border-radius: 40px;
+    padding: 11px 16px;
+    font-size: clamp(11px, 1.1vw, 16px);
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+nav a.active,
+nav a:hover {
+    background: #efa0b6;
+    color: #5d2032;
+}
+
+/* ===== MAIN CONTENT ===== */
+
+main {
+    min-height: 75vh;
+}
+
+.page {
+    display: none;
+    min-height: 75vh;
+    padding: 3vh 4.5vw;
+    background: linear-gradient(
+        125deg,
+        #fbe4e8,
+        #f8dce2 65%,
+        #f3cbd5
+    );
+}
+
+.page.active {
+    display: flex;
+    flex-direction: column;
+}
+
+.home {
+    padding: 0;
+}
+
+.home.active {
+    display: grid;
+    grid-template-rows: 55vh auto;
+}
+
+/* ===== HERO SECTION ===== */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 2.5vh 6%;
+
+    background:
+        radial-gradient(
+            ellipse at 75% 0%,
+            #f4c4d0 0 25%,
+            transparent 26%
+        ),
+        linear-gradient(
+            125deg,
+            #fbe4e8,
+            #f8dce2 65%,
+            #f3cbd5
+        );
+}
+
+.hero-copy {
+    position: relative;
+    z-index: 2;
+    width: 55%;
+}
+
+.hero h2 {
+    font-size: clamp(36px, 6vw, 86px);
+    line-height: .98;
+    margin: 0 0 2vh;
+    color: #4c1b2b;
+}
+
+.hero h2 span {
+    color: #d66e8d;
+}
+
+.hero p {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(22px, 3vw, 36px);
+    color: #b84a70;
+    line-height: 1.3;
+    margin: 0 0 3vh;
+}
+
+.hero-art {
+    position: absolute;
+    right: 4%;
+    bottom: 0;
+    height: 98%;
+    width: 40%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-art img {
+    width: 330px;
+    height: 290px;
+    max-width: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.decor {
+    position: absolute;
+    color: #a83e5c;
+    font-size: clamp(24px, 4vw, 58px);
+    pointer-events: none;
+}
+
+.decor.one {
+    right: 38%;
+    top: 10%;
+}
+
+.decor.two {
+    right: 75%;
+    top: 13%;
+}
+
+.decor.three {
+    right: 42%;
+    bottom: 22%;
+}
+
+/* ===== EXPLORE SECTION ===== */
+
+.explore {
+    margin: 15px 2.2% 20px;
+    padding: 20px;
+    background: rgba(255,250,249,.94);
+    border: 1px solid #f0cbd3;
+    border-radius: 24px;
+    display: grid;
+    gap: 18px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5vw;
+    font-size: clamp(20px, 2.5vw, 38px);
+    font-weight: bold;
+    text-align: center;
+}
+
+.section-title:before,
+.section-title:after {
+    content: "";
+    height: 2px;
+    width: 8vw;
+    background: #9b4a60;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.4vw;
+}
+
+.card {
+    background: linear-gradient(145deg, #fff1f2, #f9e9eb);
+    border: 1px solid #efc7d1;
+    border-radius: 22px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    padding: 20px 12px;
+    min-width: 0;
+}
+
+.card-icon {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #f2b7cb;
+    display: grid;
+    place-items: center;
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.card h3 {
+    font-size: clamp(15px, 1.7vw, 25px);
+    line-height: 1.1;
+    margin: 5px 0 12px;
+}
+
+.card p {
+    font-size: clamp(11px, 1.2vw, 17px);
+    line-height: 1.4;
+    margin: 0 0 15px;
+}
+
+.cta,
+.card button,
+.back-btn {
+    border: 0;
+    border-radius: 40px;
+    background: #7b2d43;
+    color: white;
+    font: bold 16px Georgia, serif;
+    padding: 13px 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cta:hover,
+.card button:hover,
+.back-btn:hover {
+    background: #e98eaa;
+    color: #4c1d2b;
+}
+
+.card button {
+    padding: 11px 20px;
+    font-size: 14px;
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+    background: linear-gradient(110deg, #672638, #742b3d);
+    color: #fff7f5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2vw;
+
+    padding: 15px;
+    font-size: clamp(11px, 1.3vw, 18px);
+    text-align: center;
+}
+
+footer .heart,
+footer .leaf {
+    font-size: 27px;
+    color: #f4b5c7;
+}
+
+/* ===== OTHER PAGES ===== */
+
+.page-heading {
+    text-align: center;
+    margin: 0 0 15px;
+    font-size: clamp(30px, 4vw, 58px);
+    color: #70283b;
+}
+
+.page-subtitle {
+    text-align: center;
+    font-size: clamp(14px, 1.6vw, 23px);
+    margin: 0 0 25px;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.info-card {
+    background: rgba(255,250,249,.9);
+    border: 1px solid #efc7d1;
+    border-radius: 22px;
+    padding: 25px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.info-card h2 {
+    color: #70283b;
+}
+
+.info-card p,
+.info-card li {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.info-card a {
+    color: #9b3658;
+}
+
+/* ===== TABLET RESPONSIVE ===== */
+
+@media(max-width: 800px) {
+
+    .site {
+        padding-top: 145px;
+    }
+
+    header {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 10px 12px;
+        gap: 5px 12px;
+    }
+
+    .logo {
+        width: auto;
+        font-size: 35px;
+    }
+
+    .brand {
+        flex: 1;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    nav a {
+        padding: 9px 12px;
+    }
+
+    .home.active {
+        grid-template-rows: 50vh auto;
+    }
+
+    .hero {
+        padding: 20px;
+    }
+
+    .hero-copy {
+        width: 60%;
+    }
+
+    .hero-art {
+        right: 0;
+        width: 40%;
+        height: 85%;
+    }
+
+    .hero-art img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .explore {
+        margin: 10px;
+    }
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+
+@media(max-width: 450px) {
+
+    .site {
+        padding-top: 150px;
+    }
+
+    header {
+        padding: 8px;
+    }
+
+    .brand h1 {
+        font-size: 20px;
+    }
+
+    .brand p {
+        font-size: 9px;
+    }
+
+    nav {
+        gap: 5px;
+    }
+
+    nav a {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    .home.active {
+        grid-template-rows: 45vh auto;
+    }
+
+    .hero {
+        padding: 15px;
+    }
+
+    .hero-copy {
+        width: 58%;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+
+    .hero p {
+        font-size: 23px;
+    }
+
+    .hero-art {
+        width: 42%;
+        height: 80%;
+        right: 0;
+    }
+
+    .hero-art img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card {
+        padding: 15px 8px;
+    }
+
+    .card-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 25px;
+    }
+
+    .card h3 {
+        font-size: 14px;
+    }
+
+    .card p {
+        font-size: 11px;
+    }
+
+    .card button {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .page {
+        padding: 25px 15px;
+    }
+
+    .info-card {
+        padding: 20px;
+    }
+
+    footer {
+        gap: 8px;
+        padding: 12px 8px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="site">
+
+<!-- HEADER AND NAVIGATION -->
+
+<header id="mainHeader">
+
+    <div class="logo">♡</div>
+
+    <div class="brand">
+        <h1>Mental Health Hub</h1>
+        <p>Your safe space to learn, understand, and care for your mental health.</p>
+    </div>
+
+    <nav aria-label="Main navigation">
+        <a href="#home" class="active" data-page="home">Home</a>
+        <a href="#about" data-page="about">About</a>
+        <a href="#articles" data-page="articles">Articles</a>
+        <a href="#self-care" data-page="self-care">Self-Care</a>
+        <a href="#resources" data-page="resources">Resources</a>
+    </nav>
+
+</header>
+
+<main>
+
+<!-- HOME PAGE -->
+
+<section class="page home active" id="home">
+
+    <div class="hero">
+
+        <div class="hero-copy">
+
+            <h2>
+                Your Mental<br>
+                Health <span>Matters.</span>
+            </h2>
+
+            <p style="font-family: 'Great Vibes', cursive; font-size: 30px; #f2b7cb">
+                A healthier mind leads to a happier you.<br>
+                Let's take care of it together.
+            </p>
+
+        </div>
+
+        <div class="hero-art">
+
+            <img
+                src="https://i.pinimg.com/736x/77/69/2c/77692c50eef30a074c2e0ca68c948925.jpg"
+                alt="Mental health hero illustration"
+            >
+
+        </div>
+
+        <div class="decor one">❤️</div>
+        <div class="decor two">♡</div>
+        <div class="decor three">❤️</div>
+
+    </div>
+
+    <div class="explore">
+
+        <div class="section-title">
+            Explore Our Website
+        </div>
+
+        <div class="cards">
+
+            <article class="card">
+                <div class="card-icon">🧠</div>
+                <h3>Understanding<br>Mental Health</h3>
+                <p>Learn about mental health and why it matters.</p>
+                <button onclick="showPage('about')">Read More ➜</button>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">🗒️</div>
+                <h3>Mental Health<br>Articles</h3>
+                <p>Discover informative articles about mental wellness.</p>
+                <button onclick="showPage('articles')">Read More ➜</button>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">🌷</div>
+                <h3>Self-Care<br>Tips</h3>
+                <p>Explore simple ways to care for yourself every day.</p>
+                <button onclick="showPage('self-care')">Read More ➜</button>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">💌</div>
+                <h3>Helpful<br>Resources</h3>
+                <p>Find helpful information and support resources.</p>
+                <button onclick="showPage('resources')">Read More ➜</button>
+            </article>
+
+        </div>
+    </div>
+
+</section>
+
+
+<!-- ABOUT PAGE -->
+
+<section class="page" id="about">
+
+    <h1 class="page-heading">About Mental Health</h1>
+
+    <p class="page-subtitle">
+        Understanding your mind is the first step toward wellness. ♡
+    </p>
+
+    <div class="content-grid">
+
+        <div class="info-card">
+            <h2>🧠 What is Mental Health?</h2>
+            <p>
+                Mental health refers to our emotional, psychological,
+                and social well-being. It affects how we think, feel,
+                act, and handle life's challenges.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h2>💗 Why Does It Matter?</h2>
+            <p>
+                Taking care of mental health helps us build healthy
+                relationships, manage stress, make decisions, and
+                improve our overall quality of life.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h2>🌷 Remember</h2>
+            <p>
+                It is okay not to be okay. Asking for help is a sign
+                of strength, not weakness.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h2>🤝 Our Mission</h2>
+            <p>
+                Our goal is to provide a welcoming space where everyone
+                can learn about mental health and discover ways to care
+                for themselves.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ARTICLES PAGE -->
+
+<section class="page" id="articles">
+
+    <h1 class="page-heading">Mental Health Articles</h1>
+
+    <p class="page-subtitle">
+        Read, learn, and discover more about yourself. ♡
+    </p>
+
+    <div class="content-grid">
+
+        <div class="info-card">
+            <h2>📖 Understanding Stress</h2>
+            <p>
+                Stress is a natural response to challenging situations.
+                Learning to recognize stress and practice healthy
+                coping strategies can help protect your well-being.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h2>💭 Understanding Anxiety</h2>
+            <p>
+                Anxiety involves feelings of worry or fear.
+                Breathing exercises, support, and professional
+                guidance can help people manage difficult feelings.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h2>🌸 The Importance of Sleep</h2>
+            <p>
+                Getting enough quality sleep supports emotional
+                balance, concentration, and overall health.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h2>💗 Building Self-Esteem</h2>
+            <p>
+                Practice self-compassion, recognize your strengths,
+                and remember that your worth is not determined by
+                other people's opinions.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SELF-CARE PAGE -->
+
+<section class="page" id="self-care">
+
+    <h1 class="page-heading">Self-Care Corner</h1>
+
+    <p class="page-subtitle">
+        Small acts of kindness toward yourself matter. 🌷
+    </p>
+
+    <div class="content-grid">
+
+        <div class="info-card">
+            <h2>🧘 Practice Mindfulness</h2>
+            <p>
+                Take a few minutes to breathe deeply and focus
+                on the present moment.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h2>🚶 Stay Active</h2>
+            <p>
+                Try walking, stretching, dancing, or any physical
+                activity you enjoy.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h2>📖 Journal Your Feelings</h2>
+            <p>
+                Write down your thoughts and emotions to better
+                understand yourself.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h2>💤 Get Enough Rest</h2>
+            <p>
+                Give yourself time to relax and maintain a
+                healthy sleep routine.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- RESOURCES PAGE -->
+
+<section class="page" id="resources">
+
+    <h1 class="page-heading">Mental Health Resources</h1>
+
+    <p class="page-subtitle">
+        You are not alone. Help and support are important. 💗
+    </p>
+
+    <div class="content-grid">
+
+        <div class="info-card">
+            <h2>🤝 Talk to Someone</h2>
+            <p>
+                Reach out to a trusted friend, family member,
+                teacher, counselor, or mental health professional.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h2>🏥 Professional Support</h2>
+            <p>
+                Consider consulting a qualified mental health
+                professional when emotional difficulties affect
+                your daily life.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h2>🌐 Learn More</h2>
+            <p>
+                Visit the
+                <a
+                    href="https://www.who.int/health-topics/mental-health"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    World Health Organization
+                </a>
+                for reliable mental health information.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h2>💌 A Gentle Reminder</h2>
+            <p>
+                You deserve care, kindness, understanding, and support.
+                Your mental health matters.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+    <span class="heart">♡</span>
+    <span>Mental Health Hub | Your Mind Matters. Your Feelings Matter.</span>
+    <span class="leaf">🌷</span>
+</footer>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// ===== PAGE NAVIGATION =====
+
+function showPage(pageId) {
+
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    const selectedPage = document.getElementById(pageId);
+
+    if (selectedPage) {
+        selectedPage.classList.add('active');
+    }
+
+    document.querySelectorAll('nav a').forEach(link => {
+
+        const isActive = link.dataset.page === pageId;
+
+        link.classList.toggle('active', isActive);
+
+        if (isActive) {
+            link.setAttribute('aria-current', 'page');
+        } else {
+            link.removeAttribute('aria-current');
+        }
+
+    });
+
+    // Return to the top when changing pages
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+
+}
+
+
+// ===== NAVIGATION LINK EVENTS =====
+
+document.querySelectorAll('nav a').forEach(link => {
+
+    link.addEventListener('click', function(event) {
+
+        event.preventDefault();
+
+        showPage(this.dataset.page);
+
+    });
+
+});
+
+
+// ===== HIDE HEADER ON SCROLL DOWN =====
+// ===== SHOW HEADER ON SCROLL UP =====
+
+let lastScroll = window.scrollY;
+
+const header = document.getElementById('mainHeader');
+
+window.addEventListener('scroll', function() {
+
+    const currentScroll = window.scrollY;
+
+    // Always show header when at the top
+    if (currentScroll <= 50) {
+
+        header.classList.remove('hide');
+
+    }
+
+    // Hide header when scrolling down
+    else if (currentScroll > lastScroll + 5) {
+
+        header.classList.add('hide');
+
+    }
+
+    // Show header when scrolling up
+    else if (currentScroll < lastScroll - 5) {
+
+        header.classList.remove('hide');
+
+    }
+
+    lastScroll = currentScroll;
+
+}, { passive: true });
+
+</script>
+
+</body>
+</html>
